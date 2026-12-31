@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import bcrypt from "bcryptjs";import {prisma} from "@/lib/prisma";import {createSession} from "@/lib/auth";
+export async function POST(req:Request){const {email,password}=await req.json();const admin=await prisma.admin.findUnique({where:{email}});if(!admin||!await bcrypt.compare(password,admin.passwordHash))return NextResponse.json({error:"Invalid credentials"},{status:401});await createSession(admin.id);return NextResponse.json({ok:true});}

@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  category    String
+  description String   @default("")
+  price       Int
+  stock       Int      @default(0)
+  sizes       String   @default("Free Size")
+  imageUrl    String   @default("")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  orderItems  OrderItem[]
+}
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  customerName      String
+  phone             String
+  email             String
+  address           String
+  city              String
+  pincode           String
+  total             Int
+  status            String      @default("PENDING")
+  paymentStatus     String      @default("CREATED")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  createdAt         DateTime    @default(now())
+  items             OrderItem[]
+}
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  name      String
+  size      String
+  quantity  Int
+  price     Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+model SiteContent {
+  id        String   @id @default("home")
+  headline  String   @default("Celebrate every beautiful moment")
+  subheading String  @default("Discover thoughtfully curated bridal and designer collections.")
+  heroImage String   @default("")
+  updatedAt DateTime @updatedAt
+}

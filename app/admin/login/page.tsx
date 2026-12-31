@@ -1,0 +1,1 @@
+import LoginForm from "./ui";export default function Login(){return <main className="wrap section" style={{maxWidth:440}}><a className="brand" href="/">RSM BRIDAL<small>COLLECTIONS</small></a><h1 style={{fontFamily:"Playfair Display"}}>Admin sign in</h1><LoginForm/></main>}

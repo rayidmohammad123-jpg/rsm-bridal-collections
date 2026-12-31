@@ -1,0 +1,1 @@
+import Header from "@/components/Header"; import CheckoutClient from "./ui"; export default function Checkout(){return <><Header/><main className="wrap section" style={{maxWidth:700}}><h2 style={{fontFamily:"Playfair Display"}}>Delivery details</h2><CheckoutClient/></main></>}

@@ -1,0 +1,1 @@
+import Logout from "./logout";export default function AdminNav(){return <aside className="sidebar"><div className="brand">RSM ADMIN</div><a href="/admin">Dashboard</a><a href="/admin/products">Products & Stock</a><a href="/admin/orders">Orders</a><a href="/admin/homepage">Homepage editor</a><Logout/></aside>}

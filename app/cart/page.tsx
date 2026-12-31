@@ -1,0 +1,1 @@
+import Header from "@/components/Header"; import CartClient from "./ui"; export default function Cart(){return <><Header/><main className="wrap section"><h2 style={{fontFamily:"Playfair Display"}}>Your shopping bag</h2><CartClient/></main></>}

@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getAdminId} from "@/lib/auth";import {prisma} from "@/lib/prisma";import AdminNav from "../nav";import ProductManager from "./ui";
+export const dynamic="force-dynamic";export default async function Products(){if(!await getAdminId())redirect("/admin/login");const products=await prisma.product.findMany({orderBy:{createdAt:"desc"}});return <div className="admin-shell"><AdminNav/><main className="admin-main"><h1 style={{fontFamily:"Playfair Display"}}>Products & stock</h1><ProductManager products={products}/></main></div>}
