@@ -1,42 +1,35 @@
-# RSM Bridal Collections — custom store
+# RSM Bridal Collections
 
-A Next.js + Prisma + SQLite starter with a customer storefront, cart, Razorpay online checkout, and password-protected admin dashboard.
+Next.js 15 storefront and admin panel using Prisma + Neon PostgreSQL and Razorpay.
 
-## Included
-- Storefront, category filtering, product detail pages, cart and checkout
-- Razorpay order creation and server-side signature verification
-- Admin login, dashboard, product creation, stock editing, visibility toggle
-- Order list and status management
-- Homepage headline and subheading editor
-- Mobile responsive layout
+## Included in this update
+- Product inventory with delete confirmation; products referenced by orders are archived to preserve order history.
+- Multiple product photos uploaded directly through Cloudinary (unsigned upload preset).
+- Coming Soon products that are displayed but cannot be purchased.
+- Customer product likes and monthly most-liked analytics.
+- Monthly best-seller ranking based on paid order item quantities.
+- Admin-managed delivery PIN codes and per-PIN delivery charges.
+- Configurable platform charge; checkout validates the delivery PIN and computes fees on the server.
+- Customer dress request form and admin request status management.
+- Shop settings for name, address, phone numbers, WhatsApp, homepage copy/banner, about text, timings and social links.
 
-## Setup
-1. Install Node.js 20.9+.
-2. Copy `.env.example` to `.env`.
-3. Set a long random `SESSION_SECRET`, a private admin email/password, and Razorpay test/live credentials.
-4. Run:
+## Important before deploying
+1. Back up your Neon database before changing the schema.
+2. Keep your existing Netlify environment variables. Do not replace DATABASE_URL, SESSION_SECRET or Razorpay keys with the examples.
+3. This version uses PostgreSQL. The original ZIP schema was configured for SQLite; this update is configured for Neon PostgreSQL.
+4. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` and `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` in Netlify and locally. Create an unsigned image upload preset in Cloudinary. Never add the Cloudinary API secret to a `NEXT_PUBLIC_` variable.
+5. Install dependencies and apply the additive schema update:
    ```bash
    npm install
    npx prisma generate
-   npm run db:push
-   npm run db:seed
-   npm run dev
+   npx prisma db push
+   npm run build
    ```
-5. Open `http://localhost:3000`. Admin: `http://localhost:3000/admin/login`.
+6. Do not run `npm run db:seed` as part of deployment. The seed script updates the admin password from environment variables.
+7. Push the updated files to the same GitHub repository connected to Netlify. Keep the existing Netlify site and its environment variables.
 
-## Razorpay
-- Start with Razorpay Test Mode. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `NEXT_PUBLIC_RAZORPAY_KEY_ID`.
-- Use the same key pair from your Razorpay account. Never put the secret key in browser code or commit `.env`.
-- Before live launch, complete Razorpay account activation/KYC and configure webhook monitoring for payment events. This starter verifies the checkout signature server-side.
-
-## Before public launch — important
-- Replace `public/shop-banner.webp` with the shop's own banner and upload actual product images.
-- Update the sample admin credentials and keep `.env` private.
-- Deploy to a Node-compatible host and use managed PostgreSQL for production rather than SQLite.
-- Configure backups, HTTPS, shipping/returns/privacy policies, GST/invoice requirements, and transactional email/SMS/WhatsApp notifications.
-- Add rate limiting, CSRF/origin protections, audit logs, image uploads (S3/Cloudinary), and payment webhook reconciliation before accepting live customer traffic.
-- The current admin homepage editor changes headline/subheading. The hero image URL is stored but replacing the banner file is a deployment task in this starter.
-- Online checkout only. No COD flow is included.
-- Prices are stored as paise; enter rupee amounts in admin.
-
-This is a working foundation, not a hosted production service. You still need your own domain, hosting, Razorpay account and environment secrets.
+## Notes
+- The default WhatsApp number in the settings is `916281326144` based on the contact link in the source project. Confirm/change it in Admin → Shop settings before publishing.
+- Delivery starts as unavailable until you add enabled PIN codes under Admin → Delivery & fees.
+- Platform charge is in rupees in the admin screen and is stored in paise.
+- Payment verification decrements stock only after a valid Razorpay signature.

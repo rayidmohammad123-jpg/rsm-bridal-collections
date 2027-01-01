@@ -1,0 +1,1 @@
+import Header from "@/components/Header";import DressRequestForm from "./ui";export default function RequestDress(){return <><Header/><main className="wrap section" style={{maxWidth:720}}><h1 style={{fontFamily:"Playfair Display"}}>Request a Dress</h1><p>Tell us what you are looking for. Our team will review your request.</p><DressRequestForm/></main></>}

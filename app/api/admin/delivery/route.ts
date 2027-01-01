@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {requireAdmin} from "@/lib/auth";import {prisma} from "@/lib/prisma";
+export async function POST(req:Request){try{await requireAdmin();const b=await req.json();const item=await prisma.deliveryLocation.create({data:{pincode:b.pincode,city:b.city,charge:Math.round(Number(b.charge)*100),active:true}});return NextResponse.json({item});}catch(e:any){return NextResponse.json({error:e.message},{status:400});}}

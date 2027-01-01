@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {prisma} from "@/lib/prisma";import {z} from "zod";
+const schema=z.object({customerName:z.string().min(2),phone:z.string().regex(/^[6-9]\d{9}$/),dressType:z.string().min(2),description:z.string().optional(),colour:z.string().optional(),size:z.string().optional(),referenceImage:z.string().optional()});
+export async function POST(req:Request){try{const b=schema.parse(await req.json());const request=await prisma.dressRequest.create({data:b});return NextResponse.json({ok:true,id:request.id});}catch(e:any){return NextResponse.json({error:e.message||"Could not submit request"},{status:400});}}

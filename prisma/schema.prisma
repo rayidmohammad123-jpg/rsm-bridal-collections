@@ -4,7 +4,6 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  directUrl=env("DIRECT_URL")
 }
 model Admin {
   id           String   @id @default(cuid())
@@ -13,19 +12,22 @@ model Admin {
   createdAt    DateTime @default(now())
 }
 model Product {
-  id          String   @id @default(cuid())
+  id          String        @id @default(cuid())
   name        String
-  slug        String   @unique
+  slug        String        @unique
   category    String
-  description String   @default("")
+  description String        @default("")
   price       Int
-  stock       Int      @default(0)
-  sizes       String   @default("Free Size")
-  imageUrl    String   @default("")
-  active      Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  stock       Int           @default(0)
+  sizes       String        @default("Free Size")
+  imageUrl    String        @default("")
+  imageUrls   String        @default("[]")
+  active      Boolean       @default(true)
+  comingSoon  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
   orderItems  OrderItem[]
+  likes       ProductLike[]
 }
 model Order {
   id                String      @id @default(cuid())
@@ -36,6 +38,9 @@ model Order {
   address           String
   city              String
   pincode           String
+  subtotal          Int         @default(0)
+  deliveryCharge    Int         @default(0)
+  platformCharge    Int         @default(0)
   total             Int
   status            String      @default("PENDING")
   paymentStatus     String      @default("CREATED")
@@ -56,9 +61,48 @@ model OrderItem {
   product   Product @relation(fields: [productId], references: [id])
 }
 model SiteContent {
-  id        String   @id @default("home")
-  headline  String   @default("Celebrate every beautiful moment")
-  subheading String  @default("Discover thoughtfully curated bridal and designer collections.")
-  heroImage String   @default("")
-  updatedAt DateTime @updatedAt
+  id             String   @id @default("home")
+  headline       String   @default("Celebrate every beautiful moment")
+  subheading     String   @default("Discover thoughtfully curated bridal and designer collections.")
+  heroImage      String   @default("")
+  shopName       String   @default("RSM Bridal Collections")
+  shopAddress    String   @default("D.No. 9-6-39/2, Kasba Bazar, Khammam, Telangana 507001")
+  phone1         String   @default("6281326144")
+  phone2         String   @default("9963505772")
+  whatsappNumber String   @default("916281326144")
+  aboutText      String   @default("")
+  storeTimings   String   @default("")
+  instagramUrl   String   @default("")
+  facebookUrl    String   @default("")
+  platformCharge Int      @default(0)
+  updatedAt      DateTime @updatedAt
+}
+model DeliveryLocation {
+  id        String   @id @default(cuid())
+  pincode   String   @unique
+  city      String
+  charge    Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+model ProductLike {
+  id        String   @id @default(cuid())
+  productId String
+  visitorId String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  @@unique([productId, visitorId])
+  @@index([createdAt])
+}
+model DressRequest {
+  id             String   @id @default(cuid())
+  customerName   String
+  phone          String
+  dressType      String
+  description    String   @default("")
+  colour         String   @default("")
+  size           String   @default("")
+  referenceImage String   @default("")
+  status         String   @default("NEW")
+  createdAt      DateTime @default(now())
 }
